@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.instructions {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #a0a0a0;
+}
+
+.controls {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+#resetBtn {
+    background: #e74c3c;
+    color: white;
+}
+
+#resetBtn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+#revealAllBtn {
+    background: #3498db;
+    color: white;
+}
+
+#revealAllBtn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+#checkBtn {
+    background: #2ecc71;
+    color: white;
+}
+
+#checkBtn:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+}
+
+.areas-wrapper {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.area {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.area h2 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    color: #a0a0a0;
+}
+
+.squares-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-height: 150px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.squares-container.drag-over-container {
+    border-color: #f1c40f;
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.sorted-area {
+    border-color: rgba(46, 204, 113, 0.4);
+    background: rgba(46, 204, 113, 0.05);
+}
+
+.square {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(145deg, #4a69bd, #3c55a5);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: grab;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    user-select: none;
+    position: relative;
+}
+
+.square:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.square:active {
+    cursor: grabbing;
+}
+
+.square.hidden .number {
+    visibility: hidden;
+}
+
+.square.hidden::after {
+    content: "?";
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.square.revealed {
+    background: linear-gradient(145deg, #6c5ce7, #5b4cdb);
+}
+
+.square.dragging {
+    opacity: 0.5;
+    transform: scale(1.1);
+}
+
+.square.drag-over {
+    border: 3px solid #f1c40f;
+    transform: scale(1.08);
+}
+
+.number {
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.message {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border-radius: 10px;
+    display: none;
+}
+
+.message.success {
+    display: block;
+    background: rgba(46, 204, 113, 0.2);
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+}
+
+.message.error {
+    display: block;
+    background: rgba(231, 76, 60, 0.2);
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+}
+
+/* Animacja dla poprawnej kolejności */
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.square.correct {
+    animation: celebrate 0.5s ease;
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+}

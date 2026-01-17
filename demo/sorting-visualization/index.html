@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortowanie - Demo interaktywne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sortowanie - Demo interaktywne</h1>
+        <p class="instructions">Kliknij na kwadrat, aby odkryć liczbę. Przeciągaj kwadraty, aby posortować je rosnąco.</p>
+
+        <div class="controls">
+            <button id="resetBtn">Resetuj</button>
+            <button id="revealAllBtn">Odkryj wszystkie</button>
+            <button id="checkBtn">Sprawdź kolejność</button>
+        </div>
+
+        <div class="areas-wrapper">
+            <div class="area">
+                <h2>Nieposortowane</h2>
+                <div id="squares-container" class="squares-container">
+                    <!-- Kwadraty będą generowane przez JavaScript -->
+                </div>
+            </div>
+
+            <div class="area">
+                <h2>Posortowane</h2>
+                <div id="sorted-container" class="squares-container sorted-area">
+                    <!-- Tutaj przenosimy posortowane elementy -->
+                </div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
