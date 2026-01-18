@@ -77,11 +77,11 @@ Każdy plik mierzy i wyświetla:
 - Rekurencyjnie posortuj każdą połowę
 - Scal posortowane połowy
 
-### Heap Sort
+### Heap Sort (dla chętnych)
 - Zbuduj kopiec maksymalny (max-heap)
 - Wielokrotnie usuwaj maksimum i odtwarzaj kopiec
 
-### Quick Sort
+### Quick Sort (dla chętnych)
 - Wybierz pivot (element osiowy)
 - Podziel tablicę na elementy mniejsze i większe od pivota
 - Rekurencyjnie posortuj obie części
